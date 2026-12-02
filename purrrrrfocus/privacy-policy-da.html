@@ -379,7 +379,7 @@
     <div class="container">
         <div class="header">
             <h1>Privatlivsforordning</h1>
-            <p class="last-updated">Sidst opdateret: 19. november 2026</p>
+            <p class="last-updated">Sidst opdateret: 1. december 2026</p>
         </div>
         
         <div class="content">
@@ -393,11 +393,12 @@
                 <p>Denne app er designet med fuldstændig lokalt lagring og samler ikke nogen personligt identifikable oplysninger:</p>
                 <ol>
                     <li><strong>Lokale data</strong>: Opgaver, du laver, fokusregistre, indstillingspræferencer osv. gemmes udelukkende lokalt på dit enhed.</li>
-                    <li><strong>Ingen dataundersøgelse</strong>: Appen samler ingen brugsstatistik eller analyse-data.</li>
+                    <li><strong>Ingen analyse eller sporing</strong>: Appen indsamler ikke brugsstatistik, brugerprofiler eller reklameanalyse. Den omtrentlige placering til den valgfrie vejrwidget bruges kun til at hente vejret hos Apple og bruges ikke til sporing eller analyse (se „Vejrwidget“ nedenfor).</li>
                     <li><strong>Fokusdata forbliver lokale som udgangspunkt</strong>: Sessioner, statistik og noter bliver på din enhed og bruges ikke til reklame.</li>
                     <li><strong>Valgfrit netværk (Inviter venner)</strong>: Hvis du bruger Inviter venner for at optjene treats, behandler vi en anonym App Store-transaktionsidentifikator, invitationskoder og belønningsoplysninger for at matche invitationer, levere belønninger og forhindre dobbelte eller misbrugende krav. Vi indsamler ikke dine kontakter, navn, e-mailadresse eller telefonnummer. Oplysningerne bruges ikke til reklame eller tracking. Nulstilling af lokale data sletter treats på enheden (herunder treats krediteret via Inviter venner); belønninger, du allerede har hentet via Inviter venner, kan ikke hentes igen.</li>
                     <!-- REFERRAL_LEGAL_V1 -->
                     <li><strong>Apple Music (valgfrit)</strong>: Hvis du vælger at afspille fokusplaylister med Apple Music, håndterer Apple anmodninger om playlister og afspilning. Vi læser eller uploader ikke dit musikbibliotek. Dine valgte playliste- eller nummerpræferencer gemmes kun på din enhed og bruges ikke til reklame eller sporing.</li>
+                    <li><strong>Vejrwidget (valgfri)</strong>: Når du føjer vejrwidgeten til hjemmeskærmen eller ser en forhåndsvisning af den i appen, beder PurrrrrFocus om adgang til placering, mens appen er i brug. Vi beder ikke om adgang „Altid“. Vi gemmer kun en omtrentlig placering på din enhed (ca. 1 kilometer) og sender den kun til Apple WeatherKit, når vejret opdateres, for at hente den aktuelle temperatur, vejrforholdene og dagens højeste og laveste. Vores servere modtager eller gemmer ikke denne placering. Den er ikke knyttet til en konto og bruges ikke til reklame eller sporing. Placering bliver ikke anmodet, medmindre du tilføjer eller forhåndsviser vejrwidgeten. Du kan slå placering fra når som helst i iOS-indstillinger.</li>
                     <li><strong>Inde-app-køb</strong>: Appen tilbyder en indkøbsfunktion for Plus-versionen. Betalingsbehandling sker via Apple App Store, og vi samler eller lagrer ikke dine betalingsoplysninger.</li>
                     <li><strong>Skærmtidsadgang (Valgfrit)</strong>: Hvis du aktiverer Whitelist-tilstand under fokussessioner, kan PurrrrrFocus anmode om Skærmtidstilladelse fra iOS for at hjælpe med at begrænse distraherende apps, mens du fokuserer. Denne funktion fungerer fuldstændigt lokalt på din enhed via Apples Skærmtids-API’er. Vi indsamler, uploader, analyserer eller deler ikke dine Skærmtidsaktiviteter eller appbrugsdata.</li>
                 </ol>
@@ -405,15 +406,16 @@
             
             <div class="section">
                 <h2>Brugsanvisning af data</h2>
-                <p>Siden appen bruger fuldstændig lokalt lagring, samler vi ikke nogen oplysninger. Appens funktion er helt baseret på lokale data på dit enhed:</p>
+                <p>Appens funktioner bygger hovedsageligt på lokale data på din enhed. Vi bruger ikke dine fokusregistreringer til reklame eller profilering:</p>
                 <ul>
                     <li>Tilføj appens funktioner: Baseret på lokale data på dit enhed</li>
                     <li>Tilføj kundeservice: Via appens feedbackfunktion</li>
                     <li>Sikker og stabil app: Via iOS-systemets sikkerhedsmekanismer</li>
                     <li>Understøtte Whitelist-tilstand gennem iOS Skærmtidsadgang</li>
+                    <li>Opdater vejrwidgeten: Når du tillader det, sendes en omtrentlig placering (ca. 1 kilometer) kun til Apple WeatherKit for at vise den lokale temperatur, vejrforholdene og dagens højeste og laveste.</li>
                     <li>Overhold lovlige pligtelser: Følg de relevante lover og regulationer</li>
                 </ul>
-                <p><strong>Bemærk</strong>: Fokusrelaterede data behandles som udgangspunkt på din enhed. Hvis du bruger Inviter venner, behandles invitationsrelaterede data også på vores server for at udbetale belønninger. Hvis du bruger Apple Music, håndterer Apple anmodninger om playlister og afspilning. Se Indsamling af oplysninger.</p>
+                <p><strong>Bemærk</strong>: Fokusrelaterede data behandles som udgangspunkt på din enhed. Hvis du bruger Inviter venner, behandles invitationsrelaterede data også på vores server for at udbetale belønninger. Hvis du bruger Apple Music, håndterer Apple anmodninger om playlister og afspilning. Hvis du bruger vejrwidgeten, sendes en omtrentlig placering (ca. 1 kilometer) til Apple WeatherKit for at hente vejret. Vores servere gemmer ikke den placering. Se Indsamling af oplysninger.</p>
             </div>
             
             <div class="section">
@@ -423,6 +425,7 @@
                     <li><strong>Systemindstillinger</strong>: Bruger iOS UserDefaults til at gemme appens indstillinger og præferencer</li>
                     <li><strong>Enheds lokalt</strong>: Dine fokusregistre, opgavedata, indstillinger og øvrige generelle appdata gemmes kun på din enhed</li>
                     <li><strong>Inviter venner</strong>: Oplysninger, der kræves for at levere Inviter venner, behandles sikkert på vores server</li>
+                    <li><strong>Vejrplacering og cache</strong>: En omtrentlig placering (ca. 1 kilometer) og det seneste vejrresultat bliver på din enhed, så hjemmeskærmswidgeten kan opdatere. Vores servere gemmer ikke disse oplysninger.</li>
                     <li><strong>Ingen cloud-synkronisering</strong>: Data synkroniseres ikke med iCloud eller andre cloud-tjenester</li>
                     <li><strong>Dataeksport</strong>: Plus-versionen understøtter eksport af data i CSV/Excel-format, filerne gemmes i enhedens lokale midlertidige mappe</li>
                     <li><strong>Datatøring</strong>: Du kan slette lokale data anytime via appens indstillinger</li>
@@ -431,7 +434,7 @@
             
             <div class="section">
                 <h2>Datadeling</h2>
-                <p>Vi sælger, udveksler eller overfører ikke dine personlige oplysninger til tredjepartier. Siden appen bruger fuldstændig lokalt lagring, deler vi kun informationer i følgende tilfælde:</p>
+                <p>Vi sælger, udveksler eller overfører ikke dine personlige oplysninger til tredjepartier. Bortset fra når loven kræver det, når du selv vælger at dele, eller ved de valgfrie funktioner, som Apple behandler, og som er beskrevet nedenfor (såsom Apple Music og vejrwidgeten), deler vi kun oplysninger i følgende tilfælde:</p>
                 <ul>
                     <li>Med din udtrykkelige sammenslætning</li>
                     <li>For at overholde lovlige krav eller dommeordener</li>
@@ -445,7 +448,7 @@
                     <li><strong>Inviter venner</strong>: Du kan dele en invitation med andre brugere via systemets delingsfunktion</li>
                     <li><strong>Fokus- og præstationskort</strong>: Du kan dele fokusopsummering, fokushistorie eller præstationskort; præstationskort kan også gemmes i billedalbummet. Kort kan indeholde sessions- eller periodehighlights, du vælger at dele, eller præstationsnavne og -beskrivelser. Deling sker via systemets delingsfunktion</li>
                 </ul>
-                <p><strong>Bemærk</strong>: Udover ovenstående bruger-initierede delingsbrug behaviorer, deler vi ikke automatisk dine data. Brugen af data efter deling kontrolleres af dig og modtagerne, og vi deler ikke med i det.</p>
+                <p><strong>Bemærk</strong>: Ud over deling, du selv starter, og periodiske vejranmodninger til Apple WeatherKit, efter du har tilladt vejrwidgeten, sender vi ikke automatisk dine data til tredjepartier. Når du deler via systemets delingsark, bestemmer du og modtagerne den senere brug. Vi deltager ikke.</p>
             </div>
 
             <div class="section">
@@ -454,6 +457,7 @@
                 <ul>
                     <li><strong>Lokalt først</strong>: Fokusregistre og indstillinger gemmes som udgangspunkt på din enhed</li>
                     <li><strong>Sikker transmission</strong>: Oplysninger til Inviter venner sendes via sikre forbindelser</li>
+                    <li><strong>Vejranmodninger</strong>: Det, vi sender til Apple WeatherKit, er kun en omtrentlig placering (ca. 1 kilometer), som bruges til at hente vejret. Vores servere gemmer ikke den placering.</li>
                     <li><strong>Systembeskyttelse</strong>: Data er beskyttet af iOS-systemets sikkerhedsmekanismer</li>
                     <li><strong>Dataisoleret</strong>: Appens data er fuldstændigt isoleret fra andre apps data</li>
                     

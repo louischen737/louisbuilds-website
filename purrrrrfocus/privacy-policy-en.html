@@ -399,7 +399,7 @@
     <div class="container">
         <div class="header">
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last Updated: November 19, 2026</p>
+            <p class="last-updated">Last Updated: December 1, 2026</p>
         </div>
         
         <div class="content">
@@ -413,11 +413,12 @@
                 <p>This app is primarily local-first and does not collect personally identifiable information such as your name, email, or phone number:</p>
                 <ol>
                     <li><strong>Local Data</strong>: Tasks you create, focus records, settings preferences, etc., are stored only locally on your device.</li>
-                    <li><strong>No Data Collection</strong>: The app does not collect any usage statistics or analytics data.</li>
+                    <li><strong>No Analytics or Tracking</strong>: The app does not collect usage statistics, user profiling, or advertising analytics. Approximate location used for the optional weather widget is used only to request weather from Apple and is not used for tracking or analytics (see “Weather Widget” below).</li>
                     <li><strong>Focus data stays local by default</strong>: Sessions, stats, and notes remain on your device and are not used for advertising.</li>
                     <li><strong>Optional network (Invite Friends)</strong>: If you use Invite Friends to earn treats, we process an anonymous App Store transaction identifier, invite codes, and reward information to match invitations, provide rewards, and prevent duplicate or abusive claims. We do not collect your contacts, name, email address, or phone number. This information is not used for advertising or tracking. Resetting local data clears your on-device treats (including treats credited through Invite Friends); rewards you have already claimed through Invite Friends cannot be claimed again.</li>
                     <!-- REFERRAL_LEGAL_V1 -->
                     <li><strong>Apple Music (optional)</strong>: If you choose to play focus playlists with Apple Music, playlist requests and playback are handled by Apple. We do not read or upload your music library. Your selected playlist or track preferences are stored only on your device and are not used for advertising or tracking.</li>
+                    <li><strong>Weather Widget (Optional)</strong>: When you add the weather widget to your Home Screen, or preview it in the app, PurrrrrFocus requests location access while the app is in use. We do not request Always location access. We store only an approximate location on your device (about 1 kilometer / 0.6 miles) and send it to Apple WeatherKit only when refreshing weather, to fetch the current temperature, conditions, and the day’s high and low. Our servers do not receive or store this location. It is not linked to an account and is not used for advertising or tracking. Location is not requested unless you add or preview the weather widget. You can turn location off at any time in iOS Settings.</li>
                     <li><strong>In-App Purchases</strong>: The app provides Plus version in-app purchase functionality. Payment processing is handled by Apple App Store, and we do not collect or store your payment information.</li>
                     <li><strong>Screen Time Access (Optional)</strong>: If you enable Whitelist Mode during focus sessions, PurrrrrFocus may request Screen Time permission provided by iOS to help limit distracting apps while you focus. This feature works entirely on-device through Apple's Screen Time APIs. We do not collect, upload, analyze, or share your Screen Time activity or app usage data.</li>
                 </ol>
@@ -431,9 +432,10 @@
                     <li>Provide customer support: Through in-app feedback feature</li>
                     <li>Ensure app security and stability: Through iOS system security mechanisms</li>
                     <li>Support Whitelist Mode through iOS Screen Time access</li>
+                    <li>Provide weather widget updates: When you allow it, send an approximate location (about 1 kilometer) to Apple WeatherKit only to display the local temperature, conditions, and the day’s high and low.</li>
                     <li>Comply with legal obligations: Follow relevant laws and regulations</li>
                 </ul>
-                <p><strong>Note</strong>: Focus-related data is processed on your device by default. If you use Invite Friends, invite-related data is also processed on our server to deliver rewards. If you use Apple Music, playlist requests and playback are handled by Apple. See Information Collection.</p>
+                <p><strong>Note</strong>: Focus-related data is processed on your device by default. If you use Invite Friends, invite-related data is also processed on our server to deliver rewards. If you use Apple Music, playlist requests and playback are handled by Apple. If you use the weather widget, an approximate location (about 1 kilometer) is sent to Apple WeatherKit to fetch weather. Our servers do not store that location. See Information Collection.</p>
             </div>
             
             <div class="section">
@@ -443,6 +445,7 @@
                     <li><strong>System Settings</strong>: Uses iOS UserDefaults to store app settings and preferences</li>
                     <li><strong>Device Local</strong>: Your focus records, task data, settings, and other general app data are stored only on your device</li>
                     <li><strong>Invite Friends</strong>: Information required to provide the Invite Friends feature is processed securely on our server</li>
+                    <li><strong>Weather location and cache</strong>: An approximate location (about 1 kilometer) and the latest weather result stay on your device so the Home Screen widget can refresh. Our servers do not store this information.</li>
                     <li><strong>No Cloud Sync</strong>: Data is not synced to iCloud or other cloud services</li>
                     <li><strong>Data Export</strong>: Plus version supports exporting data in CSV/Excel format, files stored in device local temporary directory</li>
                     <li><strong>Data Deletion</strong>: You can delete local data at any time through in-app settings</li>
@@ -451,7 +454,7 @@
             
             <div class="section">
                 <h2>Data Sharing</h2>
-                <p>We do not sell, trade, or transfer your personal information to third parties. Except as required by law or when you choose to share, we may only share information in the following circumstances:</p>
+                <p>We do not sell, trade, or transfer your personal information to third parties. Except as required by law, when you choose to share, or for optional features processed by Apple and described below (such as Apple Music and the weather widget), we may only share information in the following circumstances:</p>
                 <ul>
                     <li>With your explicit consent</li>
                     <li>To comply with legal requirements or court orders</li>
@@ -465,7 +468,7 @@
                     <li><strong>Invite Friends</strong>: You can share an invitation with other users through the system sharing functionality</li>
                     <li><strong>Focus &amp; Achievement Cards</strong>: You can share Focus Summary, Focus Story, or achievement cards; achievement cards can also be saved to your photo album. Cards may include session or period focus highlights you choose to share, or achievement names and descriptions. Sharing uses the system sharing functionality</li>
                 </ul>
-                <p><strong>Note</strong>: Apart from the above user-initiated sharing behaviors, we do not automatically share your data. The use of data after sharing is controlled by you and the recipients, and we do not participate in it.</p>
+                <p><strong>Note</strong>: Apart from sharing you start yourself, and periodic weather requests sent to Apple WeatherKit after you allow the weather widget, we do not automatically send your data to third parties. After you share through the system share sheet, later use of that content is up to you and the recipients. We do not take part in it.</p>
             </div>
 
             <div class="section">
@@ -474,6 +477,7 @@
                 <ul>
                     <li><strong>Local-first</strong>: Focus records and settings are stored on your device by default</li>
                     <li><strong>Secure Transmission</strong>: Information used for Invite Friends is transmitted over secure connections</li>
+                    <li><strong>Weather requests</strong>: What we send to Apple WeatherKit is only an approximate location (about 1 kilometer), used to fetch weather. Our servers do not store that location.</li>
                     <li><strong>System Protection</strong>: Data is protected by iOS system security mechanisms</li>
                     <li><strong>Data Isolation</strong>: App data is completely isolated from other app data</li>
                 </ul>
