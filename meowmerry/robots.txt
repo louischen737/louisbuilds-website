@@ -1,0 +1,7 @@
+# robots.txt for Meow Merry — https://louisbuilds.me/meowmerry/
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://louisbuilds.me/meowmerry/sitemap.xml
