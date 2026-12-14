@@ -1,3 +1,35 @@
+const cinema = document.querySelector(".cinema");
+if (typeof cinema.showModal === "function") {
+	const video = cinema.querySelector("video");
+	const fallback = cinema.querySelector("p");
+	for (const film of document.querySelectorAll(".film")) {
+		film.setAttribute("aria-haspopup", "dialog");
+		film.addEventListener("click", (event) => {
+			if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			cinema.querySelector("h2").textContent = film.dataset.title;
+			fallback.hidden = true;
+			fallback.querySelector("a").href = film.href;
+			video.poster = film.querySelector("img").src;
+			video.src = film.href;
+			cinema.showModal();
+			// Native controls remain available if the browser requires a second tap.
+			video.play().catch(() => {});
+		});
+	}
+	video.addEventListener("error", () => {
+		fallback.hidden = false;
+	});
+	cinema.addEventListener("click", (event) => {
+		if (event.target === cinema) cinema.close();
+	});
+	cinema.addEventListener("close", () => {
+		video.pause();
+		video.removeAttribute("src");
+		video.load();
+	});
+}
+
 const flakes = document.querySelector(".flakes");
 for (let i = 0; i < 18; i += 1) {
 	const flake = document.createElement("span");

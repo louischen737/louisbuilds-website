@@ -96,7 +96,7 @@ h1 {
 	white-space: nowrap;
 	font-weight: 400;
 	line-height: 1.05;
-	color: var(--cream);
+	color: #ffd56a;
 	text-shadow: 0 3px 0 rgba(20, 10, 30, 0.45), 0 10px 28px rgba(20, 10, 30, 0.45);
 }
 
@@ -321,6 +321,138 @@ h2 {
 	opacity: 0.32;
 }
 
+.films {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	align-items: start;
+	gap: 24px;
+	margin-top: 44px;
+}
+
+.film {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	align-items: flex-end;
+	aspect-ratio: 16 / 9;
+	border-radius: 20px;
+	overflow: hidden;
+	box-shadow: 0 8px 20px #5c403824;
+	background: var(--sky-top);
+	color: var(--cream);
+	text-decoration: none;
+	font-weight: 700;
+	font-size: clamp(18px, 2vw, 24px);
+}
+
+.film img,
+.film::before {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
+}
+
+.film img {
+	object-fit: cover;
+}
+
+.film::before {
+	content: "";
+	z-index: 0;
+	background: linear-gradient(transparent 62%, rgba(12, 7, 32, 0.88));
+}
+
+.film-title,
+.film-time {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.55em;
+	min-height: 44px;
+	margin: 0 0 4% 4%;
+	line-height: 1.15;
+}
+
+.film-title::before {
+	content: "";
+	flex: none;
+	width: 1.85em;
+	height: 1.85em;
+	border-radius: 50%;
+	background: var(--berry) url("icons/play.svg") 56% center / 42% no-repeat;
+}
+
+.film:hover .film-title::before {
+	background-color: #bf344d;
+}
+
+.film-time {
+	margin-inline: auto 4%;
+	padding-left: 8px;
+	font-size: 16px;
+	font-variant-numeric: tabular-nums;
+}
+
+.cinema {
+	width: min(960px, 94vw);
+	padding: 0;
+	border: 0;
+	border-radius: 16px;
+	color: var(--cream);
+	background: #17112a;
+}
+
+.cinema:not([open]) {
+	display: none;
+}
+
+.cinema::backdrop {
+	background: rgba(12, 7, 32, 0.85);
+}
+
+html:has(.cinema[open]) {
+	overflow: hidden;
+}
+
+.cinema form {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 4px 6px 4px 18px;
+}
+
+.cinema h2 {
+	margin: 0;
+	text-transform: none;
+	font-size: 20px;
+}
+
+.cinema button {
+	width: 44px;
+	height: 44px;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: 30px;
+	cursor: pointer;
+}
+
+.cinema video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	max-height: calc(94vh - 52px);
+	max-height: calc(94dvh - 52px);
+	background: black;
+}
+
+.cinema p {
+	margin: 12px 18px;
+}
+
 .mark {
 	width: 48px;
 	height: 48px;
@@ -480,6 +612,7 @@ h3 {
 	}
 
 	.story-row,
+	.films,
 	.cols {
 		grid-template-columns: 1fr;
 	}
