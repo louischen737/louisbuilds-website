@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sugarfair — Cozy Park Steward for iPhone</title>
+  <meta name="description" content="Explore a candy-coated park, help its residents and decorate a little home on Macaron Row. Sugarfair is a cozy, offline game coming to iPhone.">
+  <link rel="canonical" href="https://louisbuilds.me/sugarfair/">
+  <meta property="og:title" content="Sugarfair — Cozy Park Steward">
+  <meta property="og:description" content="Take the scenic route through a candy park of your own. Coming to iPhone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://louisbuilds.me/sugarfair/">
+  <meta property="og:image" content="https://louisbuilds.me/sugarfair/assets/share.jpg">
+  <meta property="og:image:alt" content="A Ferris wheel rises above a street of pastel macaron houses.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fff6ee">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="assets/TitanOne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/park.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="./" aria-current="page"><img src="assets/icon.png" width="44" height="44" alt="">Sugarfair</a>
+      <a href="#park">The park</a>
+      <a href="privacy/">Privacy</a>
+      <a href="terms/">Terms</a>
+      <a href="support/" class="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 1 1 16 0v6q0 4-7 4M4 12h2q2 0 2 2v2q0 2-2 2H5q-2 0-2-2v-2q0-2 1-2Zm16 0h-2q-2 0-2 2v2q0 2 2 2h1q2 0 2-2v-2q0-2-1-2Z"/></svg>Support</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="view"><img src="assets/macaron-row.webp" width="1280" height="720" alt="Sugarfair concept art: a candy street leading to a pink Ferris wheel." fetchpriority="high"></div>
+      <div class="wrap">
+        <div class="intro">
+          <h1 id="title"><img src="assets/logo.webp" width="1230" height="324" alt="Sugarfair"></h1>
+          <p class="subtitle">Cozy Park Steward</p>
+          <p class="pitch">Ride the Ferris wheel, lend a hand to your neighbors and decorate your little home in a candy park that moves at your pace.</p>
+          <div class="actions">
+            <a class="button" href="#park">Explore the park <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-7-7 7 7 7-7"/></svg></a>
+            <span class="coming"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>Coming to iPhone</span>
+          </div>
+        </div>
+      </div>
+      <svg class="wave" preserveAspectRatio="none" viewBox="0 0 1440 60" aria-hidden="true"><path d="M0 24Q170-14 352 21T707 27T1072 23T1440 14V60H0Z"/></svg>
+    </section>
+
+    <section class="wrap park" id="park" aria-labelledby="park-title">
+      <div class="park-head">
+        <div>
+          <h2 id="park-title">A day at Sugarfair</h2>
+          <p>Ten neighborhoods, 24 things to try. Where will you go first?</p>
+        </div>
+        <div class="controls" hidden>
+          <button type="button" aria-controls="postcards" aria-label="Previous postcard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <button type="button" aria-controls="postcards" aria-label="Next postcard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <ul class="postcards" id="postcards" aria-label="Park postcards" tabindex="0">
+        <li>
+          <img src="assets/gate.webp" alt="A strawberry-topped arch framing the fountain" width="880" height="495">
+          <h3>Strawberry Gate</h3>
+          <p>Give the gate bell a pull. As the new park steward, you’re just a short walk from Maple and your first favor for a neighbor.</p>
+        </li>
+        <li>
+          <img src="assets/river.webp" alt="A bridge over the canal beside a gingerbread house" width="880" height="495">
+          <h3>Ginger River Lane</h3>
+          <p>Follow the water past gingerbread houses. Check the waterwheel, or take the long way around by train.</p>
+        </li>
+        <li>
+          <img src="assets/ridge.webp" alt="A sled on a winding, snow-covered slope" width="880" height="495">
+          <h3>Chocolate Ridge</h3>
+          <p>Take the cable car up and a sled back down. Pick the coastal route or slip through Crystal Cave.</p>
+        </li>
+        <li>
+          <img src="assets/wheel.webp" alt="The Ferris wheel lit up under the evening sky" width="880" height="495" loading="lazy">
+          <h3>Mint Park</h3>
+          <p>Hop aboard the Ferris wheel at dusk. Watch the park lights come on as your cabin climbs above the rooftops.</p>
+        </li>
+        <li>
+          <img src="assets/castle.webp" alt="A clock tower surrounded by pink castle spires" width="880" height="495" loading="lazy">
+          <h3>Music Box Castle</h3>
+          <p>Look for Hoot in the courtyard, then stop to play the music box. There’s no closing time here.</p>
+        </li>
+      </ul>
+      <p class="caption">Park concept art · In-game visuals may differ.</p>
+    </section>
+
+    <section class="home" aria-labelledby="home-title">
+      <div class="wrap">
+        <div class="keepsakes">
+          <img src="assets/moon.webp" width="315" height="400" loading="lazy" alt="Moon Lamp">
+          <img src="assets/music_box.webp" width="325" height="400" loading="lazy" alt="Carousel Music Box">
+          <img src="assets/beanbag.webp" width="371" height="400" loading="lazy" alt="Marshmallow Pouf">
+        </div>
+        <div>
+          <h2 id="home-title">Your own little place</h2>
+          <p>Spend the Candy Coins you earn from errands on a moon lamp, a music box or a marshmallow pouf. Bring them home to Macaron Row and find the perfect spot for each one.</p>
+          <a class="text-link" href="support/#decorate">How to decorate <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap closing" aria-labelledby="release">
+      <img src="assets/icon.png" alt="" width="92" height="92" loading="lazy">
+      <h2 id="release">Coming to iPhone</h2>
+      <p>One purchase. Play offline, with no ads or in-app purchases.</p>
+      <a class="text-link" href="support/">Visit player support <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Sugarfair · By <a href="https://louisbuilds.me/">Louis Builds</a></span>
+    <nav aria-label="Footer"><a href="privacy/">Privacy Policy</a><a href="terms/">Terms of Use</a><a href="support/">Support</a></nav>
+  </footer>
+</body>
+</html>
