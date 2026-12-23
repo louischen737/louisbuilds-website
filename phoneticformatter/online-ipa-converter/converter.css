@@ -224,8 +224,11 @@ main.converter-page {
     border-top: 1px solid #f3f4f6;
     font-size: 0.8rem;
     line-height: 1.45;
-    color: #9ca3af;
+    color: #536175;
 }
+
+#read-practice { scroll-margin-top: 6rem; }
+#pf-practice-note { font-size: .95rem; color: #1e4585; line-height: 1.6; }
 
 .pf-empty {
     margin: 0;

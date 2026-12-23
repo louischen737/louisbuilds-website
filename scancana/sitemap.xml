@@ -6,17 +6,17 @@
         <priority>1.0</priority>
     </url>
     <url>
-        <loc>https://louisbuilds.me/scancana/support</loc>
+        <loc>https://louisbuilds.me/scancana/support/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
     </url>
     <url>
-        <loc>https://louisbuilds.me/scancana/privacy</loc>
+        <loc>https://louisbuilds.me/scancana/privacy/</loc>
         <changefreq>yearly</changefreq>
         <priority>0.4</priority>
     </url>
     <url>
-        <loc>https://louisbuilds.me/scancana/terms</loc>
+        <loc>https://louisbuilds.me/scancana/terms/</loc>
         <changefreq>yearly</changefreq>
         <priority>0.4</priority>
     </url>

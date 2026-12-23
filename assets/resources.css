@@ -1,0 +1,22 @@
+.resources { max-width: 960px; }
+.resources nav, .media-links { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: .93rem; }
+.resources nav { justify-content: space-between; }
+.resources header { margin: clamp(48px, 8vw, 96px) 0; }
+.resources h1 { font-size: clamp(2.8rem, 7vw, 5rem); }
+.resources h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.resources p { color: #c0c1c7; margin: 16px 0; max-width: 65ch; line-height: 1.65; overflow-wrap: anywhere; }
+.resources header p { font-size: 1.1rem; }
+.resources header a, .media-links a { text-decoration: underline; text-underline-offset: .25em; }
+.resources section + section { margin-top: 52px; }
+.resources .tools, .press-grid { margin-top: 24px; }
+.press-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap); }
+.press-grid article { display: flex; gap: 18px; border-top: 1px solid var(--rule); padding: 28px 0; }
+.press-grid h3 { font-weight: 500; }
+.press-grid h3 a::after { content: " ↗"; color: var(--muted); }
+.press-grid small { color: var(--muted); }
+.press-grid p { margin: 10px 0; font-size: .95rem; }
+.media-links a { padding-block: 8px; }
+@media (max-width: 760px) {
+    .press-grid { grid-template-columns: 1fr; }
+    .press-grid article { gap: 12px; }
+}

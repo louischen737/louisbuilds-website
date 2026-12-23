@@ -2,6 +2,7 @@
     const video = document.querySelector(".hero-video");
     if (!video) return;
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const source = video.querySelector("source");
     const videoSrc = source ? source.getAttribute("src") : "";
@@ -14,6 +15,7 @@
     video.removeAttribute("controls");
 
     function tryPlay() {
+        if (reducedMotion.matches || document.hidden) return;
         const playPromise = video.play();
         if (playPromise && typeof playPromise.catch === "function") {
             playPromise.catch(function () {});
@@ -27,6 +29,11 @@
         }
         tryPlay();
     }
+
+    reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) video.pause();
+        else loadAndPlay();
+    });
 
     if (isMobile) {
         video.preload = "none";
@@ -46,7 +53,7 @@
             },
             { passive: true, once: true }
         );
-    } else {
+    } else if (!reducedMotion.matches) {
         video.preload = "metadata";
         tryPlay();
     }

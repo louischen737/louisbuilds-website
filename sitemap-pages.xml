@@ -6,63 +6,20 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://louisbuilds.me/tappause/</loc>
+    <loc>https://louisbuilds.me/blog/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://louisbuilds.me/purrrrrfocus/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://louisbuilds.me/tools/</loc>
   </url>
   <url>
-    <loc>https://louisbuilds.me/transmov/</loc>
+    <loc>https://louisbuilds.me/press/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/phoneticformatter/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/step1st/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/lonelyisle/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/borntospeak/</loc>
-    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://louisbuilds.me/inkgallery/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <!-- Homepage secondary CTAs: decision / consideration URLs -->
-  <url>
-    <loc>https://louisbuilds.me/tappause/how-to-take-a-break-from-your-phone.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/purrrrrfocus/landing/best-pomodoro-app-for-students.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/transmov/transmov-vs-cloud-video-background-removal.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/phoneticformatter/blog/best-offline-ipa-app-for-teachers-ios.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -90,46 +47,5 @@
     <loc>https://louisbuilds.me/blog/how-to-stop-doomscrolling-what-worked-for-my-mom.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://louisbuilds.me/scancana/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/scancana/privacy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/scancana/terms</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/scancana/support</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/meowmerry/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/meowmerry/privacy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/meowmerry/terms</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://louisbuilds.me/meowmerry/support</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
 </urlset>

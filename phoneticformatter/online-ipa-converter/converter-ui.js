@@ -46,8 +46,11 @@
   var lastBlocks = null;
   var copyResetTimer = null;
 
-  var SAMPLE =
-    "Please focus on the distinction between 'sheep' and 'ship', or 'reach' and 'rich'. Accurate phonetic transcription helps students master these subtle vowel shifts.";
+  var practiceNote = document.getElementById("pf-practice-note");
+  var READ_PRACTICE = "I read a book every night. Yesterday I read a book.";
+  var SAMPLE = practiceNote && window.location.hash === "#read-practice"
+    ? READ_PRACTICE
+    : "Please focus on the distinction between 'sheep' and 'ship', or 'reach' and 'rich'. Accurate phonetic transcription helps students master these subtle vowel shifts.";
 
   function setStatus(msg, isError) {
     if (!statusEl) return;
@@ -57,6 +60,7 @@
 
   function updateCounter() {
     var len = (input.value || "").length;
+    if (practiceNote && input.value.trim() !== READ_PRACTICE) practiceNote.hidden = true;
     if (counter) {
       counter.textContent = t("counter", { n: len, max: MAX });
       counter.classList.toggle("is-near-limit", len >= MAX - 40);
@@ -154,6 +158,7 @@
     var tokens = PhoneticEngine.format(text);
     lastBlocks = PhoneticEngine.buildSentenceBlocks(tokens, "/", "/");
     PhoneticRender.renderBlocks(output, lastBlocks);
+    if (practiceNote) practiceNote.hidden = text !== READ_PRACTICE;
     if (copyBtn) copyBtn.disabled = !lastBlocks || !lastBlocks.length;
     setStatus("", false);
     if (typeof gtag === "function") {

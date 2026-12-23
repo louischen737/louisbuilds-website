@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>GIF vs APNG vs WebP (2026 Guide for UI & Animated Assets) | TransMov</title>
-    <meta name="description" content="GIF vs APNG vs WebP explained for UI and animated assets. Compare transparency, file size, quality, compatibility, and performance with practical decision rules.">
+    <meta name="description" content="Download the same animation as GIF, APNG and WebP. Compare measured file sizes, transparency and browser support for web and UI projects.">
     <meta name="robots" content="index, follow">
 
     <meta property="og:type" content="article">
@@ -41,7 +41,7 @@
         "@id": "https://louisbuilds.me/transmov/gif-vs-apng-vs-webp-guide.html"
       },
       "datePublished": "2026-04-16",
-      "dateModified": "2026-04-16"
+      "dateModified": "2026-12-23"
     }
     </script>
 
@@ -173,6 +173,13 @@
             text-align: center;
             color: rgba(255,255,255,0.55);
         }
+        #samples { scroll-margin-top: 5rem; }
+        .table-wrap { overflow-x: auto; }
+        @media (max-width: 460px) {
+            .top-bar { flex-wrap: wrap; gap: .6rem; }
+            .top-bar-actions { gap: .5rem; }
+            #samples { scroll-margin-top: 8rem; }
+        }
     </style>
 </head>
 <body>
@@ -198,6 +205,7 @@
 
     <main class="container">
         <h1>GIF vs APNG vs WebP: Which Format Should You Use for Animated Images?</h1>
+        <p class="summary-box"><a href="#samples">Jump to the sample files and measurements ↓</a></p>
 
         <div class="summary-box">
             <div class="summary-title">Decision Summary</div>
@@ -310,21 +318,22 @@
             </p>
         </div>
 
-        <h2 class="section-anchor">3. Feature Comparison Table</h2>
-        <table>
-            <tr>
-                <th>Feature</th>
-                <th>GIF</th>
-                <th>APNG</th>
-                <th>WebP</th>
-            </tr>
-            <tr><td>Transparency</td><td>Limited</td><td>Full alpha</td><td>Full alpha</td></tr>
-            <tr><td>File size</td><td>Large</td><td>Medium</td><td>Small</td></tr>
-            <tr><td>Color quality</td><td>Low</td><td>High</td><td>High</td></tr>
-            <tr><td>Browser support</td><td>Universal</td><td>Modern browsers</td><td>Modern browsers</td></tr>
-            <tr><td>UI suitability</td><td>Low</td><td>High</td><td>High</td></tr>
-            <tr><td>Performance</td><td>Poor</td><td>Medium</td><td>Excellent</td></tr>
-        </table>
+        <h2 class="section-anchor" id="samples">3. Compare three downloadable animation samples</h2>
+        <p>These three files show the same motion at 300 × 300 pixels. Each has 12 frames at 80 ms per frame, so one loop lasts 0.96 seconds.</p>
+        <div class="table-wrap" role="region" aria-label="Sample comparison" tabindex="0">
+            <table>
+                <tr><th>Measurement</th><th>GIF</th><th>APNG</th><th>WebP</th></tr>
+                <tr><th scope="row">File size (bytes)</th><td>279,293</td><td>1,272,015</td><td>157,594</td></tr>
+                <tr><th scope="row">Distinct alpha values</th><td>2</td><td>256</td><td>256</td></tr>
+                <tr><th scope="row">Transparency</th><td>On or off</td><td>Partial opacity</td><td>Partial opacity</td></tr>
+            </table>
+        </div>
+        <div class="summary-box">
+            <p>Download the originals: <a href="viewer/demo/sample.gif" download>GIF</a> · <a href="viewer/demo/sample.apng" download>APNG</a> · <a href="viewer/demo/sample.webp" download>WebP</a></p>
+            <p><a href="gif-viewer/">GIF Viewer</a> · <a href="apng-viewer/">APNG Viewer</a> · <a href="webp-viewer/">WebP Viewer</a></p>
+            <p>Open a viewer and choose the sample. Switch between black and white backgrounds to inspect the edges.</p>
+        </div>
+        <p>Sizes are file lengths in bytes. Alpha values were counted across all frames decoded with Pillow. WebP is smallest in this set. Export settings and image content affect the result, so this is not an equal-quality benchmark.</p>
 
         <h2 class="section-anchor">4. Decision Guide (Real-World Scenarios)</h2>
 

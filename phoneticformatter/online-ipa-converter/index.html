@@ -162,7 +162,7 @@
                 </p>
             </div>
 
-            <section class="converter-card" aria-labelledby="converter-input-heading">
+            <section class="converter-card" id="read-practice" aria-labelledby="converter-input-heading">
                 <div class="converter-card-head">
                     <h2 id="converter-input-heading" class="converter-card-title">
                         Enter English text
@@ -221,6 +221,11 @@
                 <p class="converter-legend" id="converter-legend">
                     Blue = multiple pronunciations (tap to view). Red = not in dictionary.
                 </p>
+                <p id="pf-practice-note" class="converter-legend" hidden>
+                    <strong>Classroom example:</strong> Both lines start with the same dictionary reading.
+                    Tap <em>read</em> to see both options. For a present habit, use /rid/ in the first sentence;
+                    <em>yesterday</em> calls for /rɛd/ in the second.
+                </p>
 
             </section>
 
@@ -254,6 +259,10 @@
             </aside>
 
             <section class="converter-seo-content" aria-label="About this converter">
+                <h2>Classroom practice: ship or sheep?</h2>
+                <p>Compare the two vowels, then use time clues to choose how to pronounce <em>read</em>. The web converter shows dictionary variants, not a context-based prediction.</p>
+                <p><a href="worksheet.html" hreflang="en">Print the free worksheet and teacher key →</a></p>
+                <hr class="seo-divider">
 
                 <h2>What is an English to IPA converter?</h2>
                 <p>
@@ -436,6 +445,6 @@
     <script src="dictionary-loader.js" defer></script>
     <script src="phonetic-engine.js" defer></script>
     <script src="render.js" defer></script>
-    <script src="converter-ui.js" defer></script>
+    <script src="converter-ui.js?v=2" defer></script>
 </body>
 </html>
