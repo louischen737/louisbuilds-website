@@ -173,10 +173,15 @@
         }
       } else if (char === "'" || char === "\u2019") {
         var nextIsLetter = index + 1 < chars.length && isLetter(chars[index + 1]);
-        if (currentWord && nextIsLetter) {
+        if (nextIsLetter) {
+          // PF-08: keep leading 'cause and in-word o'clock apostrophes.
           currentWord += char;
+        } else if (currentWord) {
+          // PF-08: keep trailing Jones' apostrophe on the word.
+          currentWord += char;
+          tokens.push(currentWord);
+          currentWord = "";
         } else {
-          flushWord();
           tokens.push(char);
         }
         index += 1;
@@ -424,12 +429,22 @@
     return parts.join(" ");
   }
 
+  function isAsciiLetterWord(word) {
+    if (!word) return false;
+    for (var i = 0; i < word.length; i++) {
+      var code = word.charCodeAt(i);
+      if (code > 127) return false;
+      var ch = word[i];
+      if (!((ch >= "A" && ch <= "Z") || (ch >= "a" && ch <= "z"))) return false;
+    }
+    return true;
+  }
+
   function ipaForAcronym(word) {
-    var letters = word.replace(/[^A-Za-z]/g, "");
-    if (letters.length < 2) return null;
-    if (letters !== letters.toUpperCase()) return null;
-    if (!/^[A-Za-z]+$/.test(word)) return null;
-    return letterByLetterIPA(letters);
+    // PF-10: only ASCII all-caps letter words; CAFÉ must stay unknown.
+    if (!isAsciiLetterWord(word) || word.length < 2) return null;
+    if (word !== word.toUpperCase()) return null;
+    return letterByLetterIPA(word);
   }
 
   function ipaForHyphenatedCompound(word) {
@@ -446,6 +461,136 @@
       ipas.push(list[0]);
     }
     return ipas.join("-");
+  }
+
+  function isApostropheChar(ch) {
+    return ch === "'" || ch === "\u2019" || ch === "\u2018";
+  }
+
+  function lookupKey(word, trimWrappingPunctuation) {
+    var normalized = String(word)
+      .replace(/\u2019/g, "'")
+      .replace(/\u2018/g, "'")
+      .toLowerCase();
+    if (trimWrappingPunctuation === false) return normalized;
+    return normalized.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "");
+  }
+
+  function apostropheLookupKeys(word) {
+    var raw = lookupKey(word, false);
+    var keys = [raw];
+    var trailingStripped = raw;
+    while (trailingStripped && isApostropheChar(trailingStripped[trailingStripped.length - 1])) {
+      trailingStripped = trailingStripped.slice(0, -1);
+    }
+    if (trailingStripped !== raw && trailingStripped) keys.push(trailingStripped);
+    var trimmed = lookupKey(word, true);
+    if (trimmed && keys.indexOf(trimmed) === -1) keys.push(trimmed);
+    return keys;
+  }
+
+  function pronunciationsPreservingLexicalApostrophes(word) {
+    var keys = apostropheLookupKeys(word);
+    for (var i = 0; i < keys.length; i++) {
+      var list = lookupPronunciations(keys[i]);
+      if (list.length) return list;
+    }
+    return [];
+  }
+
+  function wrappingApostropheSplit(word) {
+    var raw = lookupKey(word, false);
+    if (lookupPronunciations(raw).length) return null;
+    var trailingStripped = raw;
+    while (trailingStripped && isApostropheChar(trailingStripped[trailingStripped.length - 1])) {
+      trailingStripped = trailingStripped.slice(0, -1);
+    }
+    if (
+      trailingStripped !== raw &&
+      trailingStripped &&
+      isApostropheChar(trailingStripped[0]) &&
+      lookupPronunciations(trailingStripped).length
+    ) {
+      return null;
+    }
+    var core = word;
+    var leading = [];
+    var trailing = [];
+    while (core && isApostropheChar(core[0])) {
+      leading.push(core[0]);
+      core = core.slice(1);
+    }
+    while (core && isApostropheChar(core[core.length - 1])) {
+      trailing.unshift(core[core.length - 1]);
+      core = core.slice(0, -1);
+    }
+    if ((!leading.length && !trailing.length) || !core) return null;
+    return { leading: leading, core: core, trailing: trailing };
+  }
+
+  function neighboringLexicalWord(words, index, direction) {
+    var cursor = index + direction;
+    while (cursor >= 0 && cursor < words.length) {
+      var candidate = words[cursor];
+      if (!candidate || /^\s+$/.test(candidate) || isPunctuation(candidate)) {
+        cursor += direction;
+        continue;
+      }
+      return candidate;
+    }
+    return null;
+  }
+
+  function tokenForSaintOrStreet(word, words, index) {
+    var next = neighboringLexicalWord(words, index, 1);
+    var dictionaryReadings = lookupPronunciations("st.");
+    var street = dictionaryReadings[0] || "ˈstrit";
+    var saint = dictionaryReadings[1] || "ˈseɪnt";
+    if (next && next[0] === next[0].toUpperCase() && /[A-Za-z]/.test(next[0])) {
+      return makeToken(word, saint, [saint, street], false);
+    }
+    return makeToken(word, street, [street, saint], false);
+  }
+
+  function tokenForHyphenatedWord(word) {
+    if (!/[-\u2010\u2011]/.test(word)) return null;
+    var normalized = word.replace(/[\u2010\u2011]/g, "-");
+    var whole = lookupPronunciations(normalized.toLowerCase());
+    if (whole.length) {
+      return makeToken(word, whole[0], whole.length > 1 ? whole : null, false);
+    }
+    var hyphenIPA = ipaForHyphenatedCompound(word);
+    if (!hyphenIPA) return null;
+    return makeToken(word, hyphenIPA, null, false);
+  }
+
+  function appendLookedUpWord(word, tokens) {
+    var list = pronunciationsPreservingLexicalApostrophes(word);
+    if (list.length) {
+      tokens.push(makeToken(word, list[0], list.length > 1 ? list : null, false));
+      return;
+    }
+    var cleanWord = lookupKey(word, true);
+    var ipa = ipaForPossessive(cleanWord);
+    if (ipa == null) ipa = ipaForAcronym(word);
+    tokens.push(makeToken(word, ipa, null, false));
+  }
+
+  function appendFormattedLexicalWord(word, tokens) {
+    var split = wrappingApostropheSplit(word);
+    if (split) {
+      for (var i = 0; i < split.leading.length; i++) {
+        tokens.push(makeToken(split.leading[i], null, null, true));
+      }
+      var hyphenToken = tokenForHyphenatedWord(split.core);
+      if (hyphenToken) tokens.push(hyphenToken);
+      else appendLookedUpWord(split.core, tokens);
+      for (var j = 0; j < split.trailing.length; j++) {
+        tokens.push(makeToken(split.trailing[j], null, null, true));
+      }
+      return;
+    }
+    appendLookedUpWord(word, tokens);
   }
 
   function makeToken(word, ipa, pronunciations, isPunct) {
@@ -509,23 +654,28 @@
         token = makeToken(word, null, null, false);
       } else if (isNumericRangeWithEnDash(word)) {
         token = makeToken(word, null, null, false);
+        tokens.push(enrichToken(token));
+        continue;
+      } else if (word.toLowerCase() === "st.") {
+        token = tokenForSaintOrStreet(word, words, i);
+        tokens.push(enrichToken(token));
+        continue;
       } else if (word.endsWith(".") && ABBREVIATION_IPA[word.toLowerCase()]) {
         token = makeToken(word, ABBREVIATION_IPA[word.toLowerCase()], null, false);
+        tokens.push(enrichToken(token));
+        continue;
       } else {
-        var hyphenIPA = ipaForHyphenatedCompound(word);
-        if (hyphenIPA) {
-          token = makeToken(word, hyphenIPA, null, false);
-        } else {
-          var cleanWord = word.toLowerCase().replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "");
-          var list = lookupPronunciations(cleanWord);
-          if (list.length) {
-            token = makeToken(word, list[0], list.length > 1 ? list : null, false);
-          } else {
-            var ipa = ipaForPossessive(cleanWord);
-            if (ipa == null) ipa = ipaForAcronym(word);
-            token = makeToken(word, ipa, null, false);
-          }
+        var hyphenToken = tokenForHyphenatedWord(word);
+        if (hyphenToken) {
+          tokens.push(enrichToken(hyphenToken));
+          continue;
         }
+        var lexical = [];
+        appendFormattedLexicalWord(word, lexical);
+        for (var k = 0; k < lexical.length; k++) {
+          tokens.push(enrichToken(lexical[k]));
+        }
+        continue;
       }
       tokens.push(enrichToken(token));
     }
