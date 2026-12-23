@@ -8,7 +8,7 @@
   var DB_NAME = "pf-ipa-dict";
   var DB_VERSION = 1;
   var STORE = "meta";
-  var CACHE_KEY = "ipa-dict-v1";
+  var CACHE_KEY = "ipa-dict-v3";
   var DEFAULT_URL = "../data/ipa-dict.json";
 
   function openDb() {

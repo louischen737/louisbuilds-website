@@ -392,12 +392,16 @@
     }
   }
 
-  function stemEndsWithVoiceless(ipa) {
-    var voiceless = ["tʃ", "p", "t", "k", "f", "θ", "s", "ʃ", "h"];
-    for (var i = 0; i < voiceless.length; i++) {
-      if (ipa.endsWith(voiceless[i])) return true;
+  function possessiveSuffix(stemIPA) {
+    var sibilants = ["tʃ", "dʒ", "ʃ", "ʒ", "s", "z"];
+    for (var i = 0; i < sibilants.length; i++) {
+      if (stemIPA.endsWith(sibilants[i])) return "ɪz";
     }
-    return false;
+    var voiceless = ["p", "t", "k", "f", "θ", "h"];
+    for (var j = 0; j < voiceless.length; j++) {
+      if (stemIPA.endsWith(voiceless[j])) return "s";
+    }
+    return "z";
   }
 
   function ipaForPossessive(cleanWord) {
@@ -406,7 +410,7 @@
     var stem = normalized.slice(0, -2);
     var stemIPA = lookupIPA(stem);
     if (!stemIPA) return null;
-    return stemIPA + (stemEndsWithVoiceless(stemIPA) ? "s" : "z");
+    return stemIPA + possessiveSuffix(stemIPA);
   }
 
   function letterByLetterIPA(letters) {
