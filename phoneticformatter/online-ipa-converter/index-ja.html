@@ -309,6 +309,32 @@
 
                 <hr class="seo-divider">
 
+                <h2>結果の見方</h2>
+                <p>
+                    この変換ツールは、アメリカ英語の辞書発音を示します。
+                </p>
+                <p>
+                    初期表示は、辞書で通常いちばん先に載っている読みです。同じ単語が別の文に出てきても、初期の読みは自動では変わりません。たとえば read は “I read every night” でも “Yesterday I read” でも、初期の読みは同じです。
+                </p>
+                <p>
+                    青は、ほかの読みがあることを示します。タップすると確認できます。このページではほかの読みを見ることはできますが、選択中の読みは変えられません。iOS アプリでは、文中のそれぞれの単語について読みを選べます。
+                </p>
+                <p>
+                    赤は、辞書にない単語です。
+                </p>
+                <p>
+                    次の例を変換ツールに貼り付けて確認できます。
+                </p>
+                <ol>
+                    <li>well-known → /ˈwɛlˈnoʊn/</li>
+                    <li>Main St. → St. は street、/ˈstrit/</li>
+                    <li>St. Louis → St. は Saint、/ˈseɪnt/</li>
+                    <li>bus's → /ˈbʌsɪz/</li>
+                    <li>'cause → /kəz/</li>
+                </ol>
+
+                <hr class="seo-divider">
+
                 <h2>よくある質問</h2>
 
                 <div class="seo-faq">
@@ -339,17 +365,42 @@
                     <details class="seo-faq-item">
                         <summary>複数の発音はどう扱われますか？</summary>
                         <p>
-                            英語の単語には、文脈によって複数の発音があるものがあります。
-                        </p>
-                        <p>
-                            複数の発音がある場合、出力で強調表示されます。既定の発音は CMU Pronouncing Dictionary に従います。
+                            英語の一部の単語には、辞書上の読みが複数あります。その場合、単語は青で示されます。タップするとほかの読みを確認できます。初期の読みは CMU Pronouncing Dictionary に従い、文が変わっても自動では変わりません。
                         </p>
                     </details>
 
                     <details class="seo-faq-item">
                         <summary>単語が見つからない場合は？</summary>
                         <p>
-                            発音データベースにない単語は、出力上で印が付き、別に確認できます。
+                            辞書になく、簡単な補完規則も使えない場合は、確認しやすいように赤で示します。bus's のように辞書にない所有格でも、読みが付くことがあります。
+                        </p>
+                    </details>
+
+                    <details class="seo-faq-item">
+                        <summary>なぜ文によって読みが変わらないのですか？</summary>
+                        <p>
+                            read、live、record のように、辞書に複数の読みがある単語があります。このページは辞書の初期の読みと、収録されているほかの読みを示します。どの読みがその文に合うかは判断しません。
+                        </p>
+                    </details>
+
+                    <details class="seo-faq-item">
+                        <summary>所有格、ハイフン付きの語、St. はどう扱われますか？</summary>
+                        <p>
+                            bus's のように辞書にない所有格には、一般的な所有格の読みを補います。well-known は語全体で検索します。Main St. の St. は street、St. Louis の St. は Saint と読みます。
+                        </p>
+                    </details>
+
+                    <details class="seo-faq-item">
+                        <summary>このページで発音を選べますか？</summary>
+                        <p>
+                            ほかの読みは確認できますが、このページでは選択中の発音を変えられません。iOS アプリの Pro では、文中のそれぞれの単語について読みを選べます。
+                        </p>
+                    </details>
+
+                    <details class="seo-faq-item">
+                        <summary>'cause や CAFÉ のような語は？</summary>
+                        <p>
+                            単語の一部であるアポストロフィは残るので、'cause は辞書で見つけられます。'hello' のように語を囲む引用符は取り除きます。CAFÉ のような表記は不明として示し、文字ごとに綴り読みはしません。
                         </p>
                     </details>
 

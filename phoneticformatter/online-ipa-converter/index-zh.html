@@ -308,6 +308,32 @@
 
                 <hr class="seo-divider">
 
+                <h2>如何阅读转换结果</h2>
+                <p>
+                    本工具提供美式英语的词典读音。
+                </p>
+                <p>
+                    默认显示词典中的常用首选读音。同一个词出现在不同句子里时，默认读音不会自动更换。例如，read 在 “I read every night” 和 “Yesterday I read” 中，默认读音相同。
+                </p>
+                <p>
+                    蓝色表示这个词还有其他读音，点击即可查看。本页只能查看其他读音，不能改选。在 iOS App 中，可以为文中每一处单词分别选择读音。
+                </p>
+                <p>
+                    红色表示词典中没有这个词。
+                </p>
+                <p>
+                    可以把下面这些例子贴进转换器查看：
+                </p>
+                <ol>
+                    <li>well-known → /ˈwɛlˈnoʊn/</li>
+                    <li>Main St. → St. 读作 street，/ˈstrit/</li>
+                    <li>St. Louis → St. 读作 Saint，/ˈseɪnt/</li>
+                    <li>bus's → /ˈbʌsɪz/</li>
+                    <li>'cause → /kəz/</li>
+                </ol>
+
+                <hr class="seo-divider">
+
                 <h2>常见问题</h2>
 
                 <div class="seo-faq">
@@ -338,17 +364,42 @@
                     <details class="seo-faq-item">
                         <summary>多种发音如何处理？</summary>
                         <p>
-                            部分英文单词会因语境不同而有多种可能的发音。
-                        </p>
-                        <p>
-                            当存在多种发音时，会在结果中高亮显示。默认发音以 CMU Pronouncing Dictionary 为准。
+                            部分英文单词在词典中有不止一种读音。这时该词会以蓝色标出，点击可查看其他读音。默认读音以 CMU Pronouncing Dictionary 为准，不会因为句子不同而自动更换。
                         </p>
                     </details>
 
                     <details class="seo-faq-item">
                         <summary>找不到某个单词时会怎样？</summary>
                         <p>
-                            发音数据库中没有的单词会在结果中标记，便于单独核对。
+                            如果词典没有这个词，也没有可用的简单补全规则，结果中会标红，便于核对。像 bus's 这样词典未收录的所有格，仍可能给出读音。
+                        </p>
+                    </details>
+
+                    <details class="seo-faq-item">
+                        <summary>为什么读音不会跟着句子变？</summary>
+                        <p>
+                            read、live、record 这类词在词典里可能有不止一种读音。本页显示词典默认读音和其他已收录读音，不会判断哪一种更符合当前句子。
+                        </p>
+                    </details>
+
+                    <details class="seo-faq-item">
+                        <summary>所有格、连字符词和 St. 怎么处理？</summary>
+                        <p>
+                            像 bus's 这样的所有格如果词典未收录，转换器会补上常见的所有格读音。well-known 按整个词查找。Main St. 中的 St. 读作 street；St. Louis 中的 St. 读作 Saint。
+                        </p>
+                    </details>
+
+                    <details class="seo-faq-item">
+                        <summary>可以在本页改选读音吗？</summary>
+                        <p>
+                            可以查看其他读音，但不能在本页改选。iOS App 的 Pro 用户可以为文中每一处单词分别选择读音。
+                        </p>
+                    </details>
+
+                    <details class="seo-faq-item">
+                        <summary>像 'cause 或 CAFÉ 这样的词怎么处理？</summary>
+                        <p>
+                            属于单词本身的撇号会保留，因此 'cause 可以查到词典读音。'hello' 这种包在词外的引号会去掉。CAFÉ 这类写法会标为未知，不会拆成字母逐个拼读。
                         </p>
                     </details>
 
