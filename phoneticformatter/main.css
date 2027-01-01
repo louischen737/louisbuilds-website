@@ -1566,6 +1566,13 @@ html[lang="zh-CN"] .device-label {
     border: 1px solid #e5e7eb;
 }
 
+.pricing-ads-note {
+    margin: 1rem 0 0;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
 .pricing-table-footer {
     background: #fff;
     color: #111827;
@@ -2321,7 +2328,7 @@ footer a:hover {
     
     .btn-secondary {
         width: auto;
-        max-width: 200px;
+        max-width: 100%;
         padding: 0.65rem 1.25rem;
         font-size: 0.9rem;
         justify-content: center;
